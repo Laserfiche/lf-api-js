@@ -5451,8 +5451,9 @@ export interface IEntriesClient {
       retried.
     - imageOptions.encoding sets the compression of the pages in a TIFF export (MultiPageTIFF or SinglePageTIFF only;
       with another format and an encoding, the export task fails with 400). When it is omitted, AsStored is used: the
-      stored pages are copied without being decoded and the export is about the size of the stored document; stored
-      JPEG pages are then written as JPEG inside the TIFF (compression 7), which some older TIFF readers cannot open.
+      stored pages are copied in the compression they are stored in, without being decoded, and the export is about the
+      size of the stored document; stored JPEG pages stay JPEG inside the TIFF (compression 7) and stored G3, Deflate
+      or PackBits pages stay as stored, and some older TIFF readers cannot open JPEG or Deflate inside a TIFF.
       For those readers use Lossless: CCITT G4 or LZW only (black-and-white pages are normally G4; pages that render
       in grey or colour, including a black-and-white page with an included colour annotation, are LZW), with the same
       pixels as Uncompressed. Uncompressed decodes every page and writes it uncompressed (the output when omitted
@@ -5559,8 +5560,9 @@ export interface IEntriesClient {
       download, and start a new export if a download has to be retried.
     - imageOptions.encoding sets the compression of the pages in a TIFF export (MultiPageTIFF or SinglePageTIFF only;
       another format with an encoding is rejected with 400). When it is omitted, AsStored is used: the stored pages
-      are copied without being decoded and the export is about the size of the stored document; stored JPEG pages are
-      then written as JPEG inside the TIFF (compression 7), which some older TIFF readers cannot open. For those
+      are copied in the compression they are stored in, without being decoded, and the export is about the size of the
+      stored document; stored JPEG pages stay JPEG inside the TIFF (compression 7) and stored G3, Deflate or PackBits
+      pages stay as stored, and some older TIFF readers cannot open JPEG or Deflate inside a TIFF. For those
       readers use Lossless: CCITT G4 or LZW only (black-and-white pages are normally G4; pages that render in grey or
       colour, including a black-and-white page with an included colour annotation, are LZW), with the same pixels as
       Uncompressed. Uncompressed decodes every page and writes it uncompressed (the output when omitted before
@@ -6775,8 +6777,9 @@ export class EntriesClient implements IEntriesClient {
       retried.
     - imageOptions.encoding sets the compression of the pages in a TIFF export (MultiPageTIFF or SinglePageTIFF only;
       with another format and an encoding, the export task fails with 400). When it is omitted, AsStored is used: the
-      stored pages are copied without being decoded and the export is about the size of the stored document; stored
-      JPEG pages are then written as JPEG inside the TIFF (compression 7), which some older TIFF readers cannot open.
+      stored pages are copied in the compression they are stored in, without being decoded, and the export is about the
+      size of the stored document; stored JPEG pages stay JPEG inside the TIFF (compression 7) and stored G3, Deflate
+      or PackBits pages stay as stored, and some older TIFF readers cannot open JPEG or Deflate inside a TIFF.
       For those readers use Lossless: CCITT G4 or LZW only (black-and-white pages are normally G4; pages that render
       in grey or colour, including a black-and-white page with an included colour annotation, are LZW), with the same
       pixels as Uncompressed. Uncompressed decodes every page and writes it uncompressed (the output when omitted
@@ -7467,8 +7470,9 @@ export class EntriesClient implements IEntriesClient {
       download, and start a new export if a download has to be retried.
     - imageOptions.encoding sets the compression of the pages in a TIFF export (MultiPageTIFF or SinglePageTIFF only;
       another format with an encoding is rejected with 400). When it is omitted, AsStored is used: the stored pages
-      are copied without being decoded and the export is about the size of the stored document; stored JPEG pages are
-      then written as JPEG inside the TIFF (compression 7), which some older TIFF readers cannot open. For those
+      are copied in the compression they are stored in, without being decoded, and the export is about the size of the
+      stored document; stored JPEG pages stay JPEG inside the TIFF (compression 7) and stored G3, Deflate or PackBits
+      pages stay as stored, and some older TIFF readers cannot open JPEG or Deflate inside a TIFF. For those
       readers use Lossless: CCITT G4 or LZW only (black-and-white pages are normally G4; pages that render in grey or
       colour, including a black-and-white page with an included colour annotation, are LZW), with the same pixels as
       Uncompressed. Uncompressed decodes every page and writes it uncompressed (the output when omitted before
@@ -23650,9 +23654,10 @@ export class ExportEntryRequestImageOptions implements IExportEntryRequestImageO
     watermark?: ExportEntryRequestWatermark | undefined;
     /** The compression of the pages in the exported TIFF. Options include: AsStored, Uncompressed, G4, LZW, JPEG and
 Lossless. Only applicable when format is MultiPageTIFF or SinglePageTIFF; any other format with an encoding is
-rejected. When omitted, AsStored is used: the stored pages are copied without being decoded and the export is about
-the size of the stored pages; stored JPEG pages are then written as JPEG inside the TIFF (compression 7), which
-some older TIFF readers do not support. For those readers use Lossless: CCITT G4 or LZW only (black-and-white
+rejected. When omitted, AsStored is used: the stored pages are copied in the compression they are stored in, without
+being decoded, and the export is about the size of the stored pages; stored JPEG pages stay JPEG inside the TIFF
+(compression 7) and stored G3, Deflate or PackBits pages stay as stored, and some older TIFF readers cannot open
+JPEG or Deflate inside a TIFF. For those readers use Lossless: CCITT G4 or LZW only (black-and-white
 pages are normally G4; pages that render in grey or colour, including a black-and-white page with an included
 colour annotation, are LZW), with the same pixels as Uncompressed. Uncompressed decodes every page and writes it
 uncompressed (the output when omitted before AsStored became the default). */
@@ -23729,9 +23734,10 @@ export interface IExportEntryRequestImageOptions {
     watermark?: ExportEntryRequestWatermark | undefined;
     /** The compression of the pages in the exported TIFF. Options include: AsStored, Uncompressed, G4, LZW, JPEG and
 Lossless. Only applicable when format is MultiPageTIFF or SinglePageTIFF; any other format with an encoding is
-rejected. When omitted, AsStored is used: the stored pages are copied without being decoded and the export is about
-the size of the stored pages; stored JPEG pages are then written as JPEG inside the TIFF (compression 7), which
-some older TIFF readers do not support. For those readers use Lossless: CCITT G4 or LZW only (black-and-white
+rejected. When omitted, AsStored is used: the stored pages are copied in the compression they are stored in, without
+being decoded, and the export is about the size of the stored pages; stored JPEG pages stay JPEG inside the TIFF
+(compression 7) and stored G3, Deflate or PackBits pages stay as stored, and some older TIFF readers cannot open
+JPEG or Deflate inside a TIFF. For those readers use Lossless: CCITT G4 or LZW only (black-and-white
 pages are normally G4; pages that render in grey or colour, including a black-and-white page with an included
 colour annotation, are LZW), with the same pixels as Uncompressed. Uncompressed decodes every page and writes it
 uncompressed (the output when omitted before AsStored became the default). */
