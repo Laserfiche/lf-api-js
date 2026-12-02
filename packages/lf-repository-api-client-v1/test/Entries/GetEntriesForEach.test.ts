@@ -15,6 +15,9 @@ describe('Get Entry Tests', () => {
 
   test('Get Entry Listing for each paging', async () => {
     let maxPageSize = 10;
+    // The root folder keeps growing in the shared test repository, so walking all of it
+    // eventually exceeds the test timeout. A few pages are enough to exercise nextLink paging.
+    const maxPages = 3;
     let entries = 0;
     let pages = 0;
     const callback = async (response: ODataValueContextOfIListOfEntry) => {
@@ -23,11 +26,12 @@ describe('Get Entry Tests', () => {
       }
       entries += response.value.length;
       pages += 1;
-      return true;
+      return pages < maxPages;
     };
     await _RepositoryApiClient.entriesClient.getEntryListingForEach({ callback, repoId: repositoryId, entryId, maxPageSize });
     expect(entries).toBeGreaterThan(0);
     expect(pages).toBeGreaterThan(0);
+    expect(pages).toBeLessThanOrEqual(maxPages);
   });
 
   test('Get Entry Field for each paging', async () => {
