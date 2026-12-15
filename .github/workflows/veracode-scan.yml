@@ -57,8 +57,8 @@ jobs:
           appname: 'lf-api-js'
           createprofile: true
           filepath: 'veracode'
-          vid: '${{ secrets.VERACODE_API_ID }}'
-          vkey: '${{ secrets.VERACODE_API_KEY }}'
+          vid: '${{ secrets.VERACODE_API_ID_PUBLIC }}'
+          vkey: '${{ secrets.VERACODE_API_KEY_PUBLIC }}'
           teams: 'GitHub - Open Source'
 
       - name: Generate package-lock.json for Veracode SCA
