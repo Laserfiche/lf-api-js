@@ -84,6 +84,16 @@ export async function deleteEntry(client: IRepositoryApiClient, entryId: number)
   await client.entriesClient.startDeleteEntry({ repositoryId, entryId, request });
 }
 
+// [AI-Generated] by Opus 5.5 v0.001 on 2026-12-17
+// Template ID of the repository's virtual "<Automatically select template>" template. Repositories with
+// automatic template selection turned on list it alongside real templates; assigning it requests
+// auto-classification rather than naming a template, so tests that assign a template must skip it.
+export const AUTOMATIC_TEMPLATE_SELECTION_TEMPLATE_ID: number = 2147483646;
+
+export function isAssignableTemplate(template: { id?: number }): boolean {
+  return template.id !== AUTOMATIC_TEMPLATE_SELECTION_TEMPLATE_ID;
+}
+
 export async function allFalse(arr: FieldDefinition[]): Promise<boolean> {
   for (let i = 0; i < arr.length; i++) {
     if (arr[i].isRequired) {
