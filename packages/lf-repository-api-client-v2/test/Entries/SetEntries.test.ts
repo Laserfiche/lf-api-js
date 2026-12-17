@@ -10,7 +10,7 @@ import {
   SetTemplateRequest,
   StartDeleteEntryRequest,
 } from '../../index.js';
-import { allFalse, CreateEntry } from '../BaseTest.js';
+import { allFalse, CreateEntry, isAssignableTemplate } from '../BaseTest.js';
 import { _RepositoryApiClient } from '../CreateSession.js';
 
 describe('Set Entries Integration Tests', () => {
@@ -123,6 +123,9 @@ describe('Set Entries Integration Tests', () => {
     expect(templateDefinitions.length).toBeGreaterThan(0);
 
     for (let i = 0; i < templateDefinitions.length; i++) {
+      if (!isAssignableTemplate(templateDefinitions[i])) {
+        continue;
+      }
       let templateDefinitionFieldsResponse =
         await _RepositoryApiClient.templateDefinitionsClient.listTemplateFieldDefinitionsByTemplateId({
           repositoryId,

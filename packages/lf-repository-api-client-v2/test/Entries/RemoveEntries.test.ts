@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 import { repositoryId } from '../TestHelper.js';
 import { Entry, SetTemplateRequest, StartDeleteEntryRequest } from '../../index.js';
-import { allFalse, CreateEntry } from '../BaseTest.js';
+import { allFalse, CreateEntry, isAssignableTemplate } from '../BaseTest.js';
 import { _RepositoryApiClient } from '../CreateSession.js';
 
 describe('Remove Entries Integration Tests', () => {
@@ -28,6 +28,9 @@ describe('Remove Entries Integration Tests', () => {
     expect(templateDefinitions.length).toBeGreaterThan(0);
     
     for (let i = 0; i < templateDefinitions.length; i++) {
+      if (!isAssignableTemplate(templateDefinitions[i])) {
+        continue;
+      }
       let templateDefinitionFieldsResponse =
         await _RepositoryApiClient.templateDefinitionsClient.listTemplateFieldDefinitionsByTemplateId({
           repositoryId,

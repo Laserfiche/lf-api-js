@@ -26,7 +26,9 @@ async function pickExistingFieldNames(count: number): Promise<string[]> {
   const fields = await _RepositoryApiClient.fieldDefinitionsClient.listFieldDefinitions({ repositoryId });
   const names = (fields.value ?? [])
     .map(f => f.name ?? '')
-    .filter(n => n.length > 0)
+    // Only names that are safe as a URL path segment: the per-field template routes put the field
+    // name in the path, and a name containing '/' is not routable (404 before the action runs).
+    .filter(n => n.length > 0 && /^[\p{L}\p{N} _-]+$/u.test(n))
     .slice(0, count);
   if (names.length < count) {
     throw new Error(`Need at least ${count} existing field definition(s) in dev-CA; found ${names.length}.`);

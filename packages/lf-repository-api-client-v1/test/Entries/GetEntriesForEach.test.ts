@@ -7,11 +7,25 @@ import {
   ODataValueContextOfIListOfWEntryLinkInfo,
   ODataValueContextOfIListOfWTagInfo
 } from '../../index.js';
+import { CreateEntryWithPagingData, DeleteEntries, PagingTestData } from '../BaseTest.js';
 import { _RepositoryApiClient } from '../CreateSession.js';
 import 'isomorphic-fetch';
 
 describe('Get Entry Tests', () => {
   let entryId: number = 1;
+  // Fields, links and tags are paged on an entry this suite creates, so the tests do not depend
+  // on what the shared repository's root folder holds. The listing tests still use the root folder.
+  let pagingData: PagingTestData;
+
+  beforeAll(async () => {
+    pagingData = await CreateEntryWithPagingData(_RepositoryApiClient, 'ForEachPaging');
+  });
+
+  afterAll(async () => {
+    if (pagingData) {
+      await DeleteEntries(_RepositoryApiClient, pagingData.createdEntryIds);
+    }
+  });
 
   test('Get Entry Listing for each paging', async () => {
     let maxPageSize = 10;
@@ -35,7 +49,8 @@ describe('Get Entry Tests', () => {
   });
 
   test('Get Entry Field for each paging', async () => {
-    let maxPageSize = 10;
+    // A page size of 1 makes the client follow next links across both values.
+    let maxPageSize = 1;
     let entries = 0;
     let pages = 0;
     const callback = async (response: ODataValueContextOfIListOfFieldValue) => {
@@ -46,13 +61,14 @@ describe('Get Entry Tests', () => {
       pages += 1;
       return true;
     };
-    await _RepositoryApiClient.entriesClient.getFieldValuesForEach({ callback, repoId: repositoryId, entryId, maxPageSize });
-    expect(entries).toBeGreaterThan(0);
-    expect(pages).toBeGreaterThan(0);
+    await _RepositoryApiClient.entriesClient.getFieldValuesForEach({ callback, repoId: repositoryId, entryId: pagingData.entryId, maxPageSize });
+    expect(entries).toBe(2);
+    expect(pages).toBeGreaterThanOrEqual(2);
   });
 
   test('Get Entry Links for each paging', async () => {
-    let maxPageSize = 10;
+    // A page size of 1 makes the client follow next links across both values.
+    let maxPageSize = 1;
     let entries = 0;
     let pages = 0;
     const callback = async (response: ODataValueContextOfIListOfWEntryLinkInfo) => {
@@ -63,13 +79,14 @@ describe('Get Entry Tests', () => {
       pages += 1;
       return true;
     };
-    await _RepositoryApiClient.entriesClient.getLinkValuesFromEntryForEach({ callback, repoId: repositoryId, entryId, maxPageSize });
-    expect(entries).toBeGreaterThan(0);
-    expect(pages).toBeGreaterThan(0);
+    await _RepositoryApiClient.entriesClient.getLinkValuesFromEntryForEach({ callback, repoId: repositoryId, entryId: pagingData.entryId, maxPageSize });
+    expect(entries).toBe(2);
+    expect(pages).toBeGreaterThanOrEqual(2);
   });
 
   test('Get Entry Tags for each paging', async () => {
-    let maxPageSize = 10;
+    // A page size of 1 makes the client follow next links across both values.
+    let maxPageSize = 1;
     let entries = 0;
     let pages = 0;
     const callback = async (response: ODataValueContextOfIListOfWTagInfo) => {
@@ -80,8 +97,8 @@ describe('Get Entry Tests', () => {
       pages += 1;
       return true;
     };
-    await _RepositoryApiClient.entriesClient.getTagsAssignedToEntryForEach({ callback, repoId: repositoryId, entryId, maxPageSize });
-    expect(entries).toBeGreaterThan(0);
-    expect(pages).toBeGreaterThan(0);
+    await _RepositoryApiClient.entriesClient.getTagsAssignedToEntryForEach({ callback, repoId: repositoryId, entryId: pagingData.entryId, maxPageSize });
+    expect(entries).toBe(2);
+    expect(pages).toBeGreaterThanOrEqual(2);
   });
 });
