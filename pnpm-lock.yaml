@@ -21,6 +21,7 @@ overrides:
   nanoid: ^3.3.18
   postcss: 8.5.26
   serialize-javascript: ^7.1.4
+  terser: ^5.51.4
   ws: ^8.20.1
   yaml: ^2.8.3
   vite: ^8.3.4
@@ -90,7 +91,7 @@ importers:
         version: 4.9.5
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@20.17.17)(jsdom@25.0.1)(vite@8.3.4(@types/node@20.17.17)(terser@5.38.0)(yaml@2.9.0))
+        version: 4.1.12(@types/node@20.17.17)(jsdom@25.0.1)(vite@8.3.4(@types/node@20.17.17)(terser@5.51.4)(yaml@2.9.0))
 
   packages/lf-api-js:
     dependencies:
@@ -133,7 +134,7 @@ importers:
         version: 4.9.5
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@20.17.17)(jsdom@25.0.1)(vite@8.3.4(@types/node@20.17.17)(terser@5.38.0)(yaml@2.9.0))
+        version: 4.1.12(@types/node@20.17.17)(jsdom@25.0.1)(vite@8.3.4(@types/node@20.17.17)(terser@5.51.4)(yaml@2.9.0))
 
   packages/lf-js-utils:
     devDependencies:
@@ -163,7 +164,7 @@ importers:
         version: 4.9.5
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@24.5.2)(jsdom@25.0.1)(vite@8.3.4(@types/node@24.5.2)(terser@5.38.0)(yaml@2.9.0))
+        version: 4.1.12(@types/node@24.5.2)(jsdom@25.0.1)(vite@8.3.4(@types/node@24.5.2)(terser@5.51.4)(yaml@2.9.0))
 
   packages/lf-repository-api-client-v1:
     dependencies:
@@ -203,7 +204,7 @@ importers:
         version: 4.9.5
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@20.17.17)(jsdom@25.0.1)(vite@8.3.4(@types/node@20.17.17)(terser@5.38.0)(yaml@2.9.0))
+        version: 4.1.12(@types/node@20.17.17)(jsdom@25.0.1)(vite@8.3.4(@types/node@20.17.17)(terser@5.51.4)(yaml@2.9.0))
 
   packages/lf-repository-api-client-v2:
     dependencies:
@@ -243,7 +244,7 @@ importers:
         version: 4.9.5
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@20.17.17)(jsdom@25.0.1)(vite@8.3.4(@types/node@20.17.17)(terser@5.38.0)(yaml@2.9.0))
+        version: 4.1.12(@types/node@20.17.17)(jsdom@25.0.1)(vite@8.3.4(@types/node@20.17.17)(terser@5.51.4)(yaml@2.9.0))
 
 packages:
 
@@ -905,6 +906,11 @@ packages:
 
   acorn@8.14.0:
     resolution: {integrity: sha512-cl669nCJTZBsL97OF4kUQm5g5hC2uihk0NxY3WENAC0TYdILVkAyHymAntgxGkl7K+t0cXIrH5siy5S4XkFycA==}
+    engines: {node: '>=0.4.0'}
+    hasBin: true
+
+  acorn@8.19.0:
+    resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
     engines: {node: '>=0.4.0'}
     hasBin: true
 
@@ -1868,8 +1874,8 @@ packages:
   symbol-tree@3.2.4:
     resolution: {integrity: sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw==}
 
-  terser@5.38.0:
-    resolution: {integrity: sha512-a4GD5R1TjEeuCT6ZRiYMHmIf7okbCPEuhQET8bczV6FrQMMlFXA1n+G0KKjdlFCm3TEHV77GxfZB3vZSUQGFpg==}
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -2006,7 +2012,7 @@ packages:
       sass-embedded: ^1.70.0
       stylus: '>=0.54.8'
       sugarss: ^5.0.0
-      terser: ^5.16.0
+      terser: ^5.51.4
       tsx: ^4.8.1
       yaml: ^2.8.3
     peerDependenciesMeta:
@@ -2425,7 +2431,7 @@ snapshots:
     dependencies:
       serialize-javascript: 7.1.4
       smob: 1.5.0
-      terser: 5.38.0
+      terser: 5.51.4
     optionalDependencies:
       rollup: 4.34.3
 
@@ -2744,21 +2750,21 @@ snapshots:
       chai: 6.2.2
       tinyrainbow: 3.1.0
 
-  '@vitest/mocker@4.1.12(vite@8.3.4(@types/node@20.17.17)(terser@5.38.0)(yaml@2.9.0))':
+  '@vitest/mocker@4.1.12(vite@8.3.4(@types/node@20.17.17)(terser@5.51.4)(yaml@2.9.0))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.3.4(@types/node@20.17.17)(terser@5.38.0)(yaml@2.9.0)
+      vite: 8.3.4(@types/node@20.17.17)(terser@5.51.4)(yaml@2.9.0)
 
-  '@vitest/mocker@4.1.12(vite@8.3.4(@types/node@24.5.2)(terser@5.38.0)(yaml@2.9.0))':
+  '@vitest/mocker@4.1.12(vite@8.3.4(@types/node@24.5.2)(terser@5.51.4)(yaml@2.9.0))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.3.4(@types/node@24.5.2)(terser@5.38.0)(yaml@2.9.0)
+      vite: 8.3.4(@types/node@24.5.2)(terser@5.51.4)(yaml@2.9.0)
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -2793,6 +2799,8 @@ snapshots:
       acorn: 8.14.0
 
   acorn@8.14.0: {}
+
+  acorn@8.19.0: {}
 
   agent-base@7.1.4: {}
 
@@ -3728,10 +3736,10 @@ snapshots:
 
   symbol-tree@3.2.4: {}
 
-  terser@5.38.0:
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.6
-      acorn: 8.14.0
+      acorn: 8.19.0
       commander: 2.20.3
       source-map-support: 0.5.21
 
@@ -3855,7 +3863,7 @@ snapshots:
 
   v8-compile-cache-lib@3.0.1: {}
 
-  vite@8.3.4(@types/node@20.17.17)(terser@5.38.0)(yaml@2.9.0):
+  vite@8.3.4(@types/node@20.17.17)(terser@5.51.4)(yaml@2.9.0):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -3865,10 +3873,10 @@ snapshots:
     optionalDependencies:
       '@types/node': 20.17.17
       fsevents: 2.3.3
-      terser: 5.38.0
+      terser: 5.51.4
       yaml: 2.9.0
 
-  vite@8.3.4(@types/node@24.5.2)(terser@5.38.0)(yaml@2.9.0):
+  vite@8.3.4(@types/node@24.5.2)(terser@5.51.4)(yaml@2.9.0):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -3878,13 +3886,13 @@ snapshots:
     optionalDependencies:
       '@types/node': 24.5.2
       fsevents: 2.3.3
-      terser: 5.38.0
+      terser: 5.51.4
       yaml: 2.9.0
 
-  vitest@4.1.12(@types/node@20.17.17)(jsdom@25.0.1)(vite@8.3.4(@types/node@20.17.17)(terser@5.38.0)(yaml@2.9.0)):
+  vitest@4.1.12(@types/node@20.17.17)(jsdom@25.0.1)(vite@8.3.4(@types/node@20.17.17)(terser@5.51.4)(yaml@2.9.0)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.3.4(@types/node@20.17.17)(terser@5.38.0)(yaml@2.9.0))
+      '@vitest/mocker': 4.1.12(vite@8.3.4(@types/node@20.17.17)(terser@5.51.4)(yaml@2.9.0))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -3901,7 +3909,7 @@ snapshots:
       tinyexec: 1.1.2
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
-      vite: 8.3.4(@types/node@20.17.17)(terser@5.38.0)(yaml@2.9.0)
+      vite: 8.3.4(@types/node@20.17.17)(terser@5.51.4)(yaml@2.9.0)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 20.17.17
@@ -3909,10 +3917,10 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vitest@4.1.12(@types/node@24.5.2)(jsdom@25.0.1)(vite@8.3.4(@types/node@24.5.2)(terser@5.38.0)(yaml@2.9.0)):
+  vitest@4.1.12(@types/node@24.5.2)(jsdom@25.0.1)(vite@8.3.4(@types/node@24.5.2)(terser@5.51.4)(yaml@2.9.0)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.3.4(@types/node@24.5.2)(terser@5.38.0)(yaml@2.9.0))
+      '@vitest/mocker': 4.1.12(vite@8.3.4(@types/node@24.5.2)(terser@5.51.4)(yaml@2.9.0))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -3929,7 +3937,7 @@ snapshots:
       tinyexec: 1.1.2
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
-      vite: 8.3.4(@types/node@24.5.2)(terser@5.38.0)(yaml@2.9.0)
+      vite: 8.3.4(@types/node@24.5.2)(terser@5.51.4)(yaml@2.9.0)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 24.5.2
